@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Gallery</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #74ebd5, #ACB6E5, #6dd5ed, #2980b9);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+
+    h3 {
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      width: 90%;
+      max-width: 1200px;
+      padding-bottom: 2rem;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      perspective: 1000px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    .card:hover {
+      transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+
+    @keyframes fadeIn {
+      to {opacity:1;}
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .card-body {
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .card-body h5 {
+      color: #fff;
+      font-weight: 600;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .btn-back {
+      padding: 0.8rem 2rem;
+      font-weight: bold;
+      border-radius: 12px;
+      border: none;
+      background: #2980b9;
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.3s;
+      margin-top: 1.5rem;
+    }
+
+    .btn-back:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(41,128,185,0.7);
+      background: #3498db;
+    }
+  </style>
+</head>
+<body>
+  <h3>Popular Travel Destinations</h3>
+  <div class="gallery">
+    <div class="card">
+      <img src="https://picsum.photos/id/1015/400/300" alt="Paris">
+      <div class="card-body"><h5>Paris</h5></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/id/1016/400/300" alt="Bali">
+      <div class="card-body"><h5>Bali</h5></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/id/1019/400/300" alt="Tokyo">
+      <div class="card-body"><h5>Tokyo</h5></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/id/1020/400/300" alt="New York">
+      <div class="card-body"><h5>New York</h5></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/id/1024/400/300" alt="Sydney">
+      <div class="card-body"><h5>Sydney</h5></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/id/1025/400/300" alt="Maldives">
+      <div class="card-body"><h5>Maldives</h5></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/id/1027/400/300" alt="Rome">
+      <div class="card-body"><h5>Rome</h5></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/id/1035/400/300" alt="London">
+      <div class="card-body"><h5>London</h5></div>
+    </div>
+  </div>
+  <a href="home.html" class="btn-back">Back to Home</a>
+</body>
+</html>
